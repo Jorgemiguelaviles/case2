@@ -1,0 +1,52 @@
+<form [formGroup]="filtroForm" class="w-full flex flex-col md:flex-row items-center gap-8">
+  
+  <div class="flex flex-1 flex-col gap-2 w-full">
+    <label class="text-secondary text-xs uppercase tracking-[0.2em] opacity-80">
+      Escopo
+    </label>
+    <select formControlName="tipo_filtro" 
+            class="bg-black/40 border-b border-primary/50 px-2 py-3 text-white text-sm focus:border-primary outline-none transition cursor-pointer w-full appearance-none">
+      <option value="meu">Minhas Partidas</option>
+      <option value="todos">Todos os Jogadores</option>
+    </select>
+  </div>
+
+  <div class="flex flex-1 flex-col gap-2 w-full">
+    <label class="text-secondary text-xs uppercase tracking-[0.2em] opacity-80">
+      Visualizar
+    </label>
+    <select formControlName="categoria" 
+            class="bg-black/40 border-b border-primary/50 px-2 py-3 text-white text-sm focus:border-primary outline-none transition cursor-pointer w-full appearance-none">
+      <option value="partidas">Partidas Jogadas</option>
+      <option value="pontuacao">Melhor Pontução</option>
+    </select>
+  </div>
+
+  <div class="flex flex-1 flex-col gap-2 w-full">
+    <label class="text-secondary text-xs uppercase tracking-[0.2em] opacity-80">
+      De:
+    </label>
+    <input type="date" 
+           formControlName="data_inicio" 
+           [max]="filtroForm.get('data_fim')?.value || hoje"
+           class="bg-black/40 border-b border-primary/50 px-2 py-3 text-white text-sm focus:border-primary outline-none w-full"
+           [class.border-red-500]="filtroForm.hasError('dataInvalida')">
+  </div>
+
+  <div class="flex flex-1 flex-col gap-2 w-full">
+    <label class="text-secondary text-xs uppercase tracking-[0.2em] opacity-80">
+      Até:
+    </label>
+    <input type="date" 
+           formControlName="data_fim" 
+           [max]="hoje"
+           class="bg-black/40 border-b border-primary/50 px-2 py-3 text-white text-sm focus:border-primary outline-none w-full"
+           [class.border-red-500]="filtroForm.hasError('dataInvalida')">
+  </div>
+
+</form>
+
+<div *ngIf="filtroForm.hasError('dataInvalida')" 
+     class="w-full text-center text-red-500 text-[10px] mt-4 tracking-widest uppercase animate-pulse font-bold">
+  ⚠️ Inconsistência Temporal: A data inicial não pode ultrapassar a final.
+</div>

@@ -1,0 +1,93 @@
+<app-navbar
+  [abaSelecionada]="abaSelecionada"
+  (onTrocarAba)="trocarAbaComEfeito($event)"
+  [isBooting]="isBooting"
+  [isSwitchingTab]="isSwitchingTab"
+></app-navbar>
+
+<app-layout-conteiner [isSwitchingTab]="isSwitchingTab" [isBooting]="isBooting">
+
+  <!-- Loader centralizado -->
+  <div *ngIf="isLoadingData" class="w-full flex justify-center py-20">
+    <div class="loader border-t-primary"></div>
+  </div>
+
+  <!-- Ranking completo -->
+  <ng-container *ngIf="!isLoadingData">
+
+    <!-- Top 3 -->
+    <div *ngIf="rankingCompleto.length > 0" class="w-full max-w-4xl mx-auto space-y-8 animate-fade-in">
+
+      <div class="flex flex-wrap justify-center items-end gap-4 md:gap-10 py-6">
+
+        <!-- 2º lugar -->
+        <div *ngIf="top3[1]" class="flex flex-col items-center order-2 md:order-1">
+          <div class="relative p-1 rounded-full bg-slate-400 shadow-[0_0_15px_rgba(148,163,184,0.6)]">
+            <img [src]="top3[1].avatar"
+                 (error)="handleImageError($event)"
+                 class="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-slate-400 object-cover" />
+            <span class="absolute -top-2 -right-2 bg-slate-400 text-slate-900 font-bold rounded-full w-6 h-6 flex items-center justify-center text-xs">2</span>
+          </div>
+          <span class="text-primary font-bold mt-2">{{ top3[1].nome }}</span>
+          <span class="text-secondary text-[10px] tracking-widest">{{ top3[1].pontuacao }} PTS</span>
+        </div>
+
+        <!-- 1º lugar -->
+        <div *ngIf="top3[0]" class="flex flex-col items-center order-1 md:order-2 scale-110 mb-4">
+          <div class="relative p-1 rounded-full bg-yellow-400 shadow-[0_0_30px_rgba(250,204,21,0.4)] animate-pulse">
+            <img [src]="top3[0].avatar"
+                 (error)="handleImageError($event)"
+                 class="w-20 h-20 md:w-28 md:h-28 rounded-full border-4 border-yellow-400 object-cover" />
+            <span class="absolute -top-3 -right-3 bg-yellow-400 text-yellow-950 font-black rounded-full w-8 h-8 flex items-center justify-center">1</span>
+          </div>
+          <span class="text-primary font-black mt-3 text-lg uppercase">{{ top3[0].nome }}</span>
+          <span class="text-yellow-400 text-sm font-bold tracking-widest">{{ top3[0].pontuacao }} PTS</span>
+        </div>
+
+        <!-- 3º lugar -->
+        <div *ngIf="top3[2]" class="flex flex-col items-center order-3 md:order-3">
+          <div class="relative p-1 rounded-full bg-amber-700 shadow-[0_0_15px_rgba(180,83,9,0.5)]">
+            <img [src]="top3[2].avatar"
+                 (error)="handleImageError($event)"
+                 class="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-amber-700 object-cover" />
+            <span class="absolute -top-2 -right-2 bg-amber-700 text-amber-50 font-bold rounded-full w-6 h-6 flex items-center justify-center text-xs">3</span>
+          </div>
+          <span class="text-primary font-bold mt-2">{{ top3[2].nome }}</span>
+          <span class="text-secondary text-[10px] tracking-widest">{{ top3[2].pontuacao }} PTS</span>
+        </div>
+
+      </div>
+
+      <!-- Resto do Top 10 -->
+      <div *ngIf="restoDoTop10.length > 0" class="w-full rounded-2xl border border-primary/30 backdrop-blur-md overflow-hidden bg-black/40">
+        <ul class="grid grid-cols-4 md:grid-cols-5 gap-2 p-4 text-[10px] tracking-[0.3em] text-primary font-bold border-b border-primary/20 uppercase bg-primary/5">
+          <li class="text-center">#</li>
+          <li>JOGADOR</li>
+          <li class="hidden md:block text-center">AVATAR</li>
+          <li class="text-right md:text-center">PONTOS</li>
+        </ul>
+
+        <ul class="divide-y divide-primary/10">
+          <li *ngFor="let player of restoDoTop10" class="grid grid-cols-4 md:grid-cols-5 gap-2 p-4 items-center text-secondary hover:bg-primary/10 transition group">
+            <span class="text-center font-mono text-primary">{{ player.rank }}</span>
+            <span class="font-medium truncate text-secondary group-hover:text-primary transition-colors">{{ player.nome }}</span>
+            <span class="hidden md:flex justify-center">
+              <img [src]="player.avatar"
+                   (error)="handleImageError($event)"
+                   class="w-8 h-8 rounded-full border border-primary/20 object-cover" />
+            </span>
+            <span class="text-right md:text-center font-bold text-primary/90">{{ player.pontuacao }}</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Nenhum dado -->
+    <div *ngIf="rankingCompleto.length === 0" class="text-center text-primary py-10">
+      Nenhum dado de ranking encontrado.
+    </div>
+
+  </ng-container>
+
+</app-layout-conteiner>

@@ -1,0 +1,18 @@
+.blink {
+  animation: piscar 1s infinite;
+}
+
+@keyframes piscar {
+  0% { opacity: 1; }
+  50% { opacity: 0.2; }
+  100% { opacity: 1; }
+}
+
+/* título subindo + sumindo suave */
+.move-up {
+  transform: translateY(-220px) scale(0.92);
+  opacity: 0;
+  transition: 
+    transform 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1.8s ease;
+}
