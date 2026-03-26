@@ -72,7 +72,7 @@ logar(): void {
     },
     error: (err: any) => {
       console.error('Erro no login:', err);
-      this.errorMessage = err?.error?.detail || 'Credenciais inválidas ou falha no servidor.';
+      this.errorMessage = err?.error?.detail?.detail || 'Credenciais inválidas ou falha no servidor.';
     }
   });
 }
